@@ -1,6 +1,6 @@
 ---
-title: Your Title Here
-author: Your Name Here
+title: Project 4
+author: Omar Abdelsalam
 format: dashboard
 ---
 
@@ -52,28 +52,67 @@ project_files/ folder, the _extensions/ folder, and data/clean/.
 #| include: false
 # Load the packages you use here.
 library(tidyverse)
+library(readr)
+library(stringr)
+library(ggplot2)
+library(lwgeom)
+library(sf)
 ```
 
 ```{r}
 #| label: part-2
 #| include: false
 # Your code here.
+g24_sov_data <- read_csv("C:/Users/mormo/Desktop/Stat-133-Fall-2026/Projects/Project 4/data/state_g24_sov_data_by_g24_srprec.csv")
+clean_g24 <- g24_sov_data |>
+  select(1, 2, 3, 5, 8, 38, 39, 40, 41, 42) |>
+  mutate(across(everything(), ~ str_replace_all(.x, "\\*\\*\\*", "0"))) |>
+  mutate(across(c(CNGDEM01, CNGDEM02, CNGIND01, CNGREP01, CNGREP02), as.numeric)) |>
+  filter(!CDDIST == 0) |>
+  rename(district = CDDIST)
+error <- g24_sov_data |>
+  filter(CDDIST == 0)
+asterisks <- g24_sov_data |>
+  filter(CNGDEM01 == "***")
+dimension <- dim(clean_g24)
 
-# Example (delete): save the plot as an object; the Data Cleaning page prints it.
-example_plot <- ggplot(mpg, aes(x = displ, y = hwy)) +
-  geom_point()
+# Note to self; asterisked data refers to a small precinct (<10 voters) that is masked for privacy. This has been selected as error (CDDIST == 0).
 ```
 
 ```{r}
 #| label: part-3
 #| include: false
 # Your code here.
+# 1. When you add up your precincts by district, do your totals agree with those in g24-results-by-district.xlsx? Where they don’t, why not?
+clean_g24_group <- clean_g24 |>
+  group_by(district) |>
+  summarize(sum_dem = sum(CNGDEM01, CNGDEM02), sum_ind = sum(CNGIND01), sum_rep = sum(CNGREP01, CNGREP02), sum_all = sum(sum_dem, sum_ind, sum_rep))
+
 ```
 
 ```{r}
 #| label: part-4
 #| include: false
-# Your code here.
+summaryvotes <- clean_g24_group |>
+  mutate(demV = sum_dem / sum_all, repV = sum_rep / sum_all, indV = sum_ind / sum_all) |>
+  summarize(meandemV = mean(demV), mediandemV = median(demV), meanrepV = mean(repV), medianrepV = median(repV), meanindV = mean(indV), medianindV = median(indV)) |>
+  mutate(totaldemV = meandemV - mediandemV, totalrepV = meanrepV - medianrepV, totalindV = meanindV - medianindV)
+summaryvotes
+democratseats <- clean_g24_group |>
+  filter(sum_dem > sum_rep & sum_dem > sum_ind) |>
+  nrow()
+republicanseats <- clean_g24_group |>
+  filter(sum_rep > sum_dem & sum_rep > sum_ind) |>
+  nrow()
+independentseats <- clean_g24_group |>
+  filter(sum_ind > sum_dem & sum_ind > sum_rep) |>
+  nrow()
+allseats <- data.frame(party = c("Democrat", "Republican", "Independent"), seatcount = c(democratseats, republicanseats, independentseats))
+efficiencyvotes <- clean_g24_group |>
+  mutate(dWasted = case_when(sum_dem < ((sum_all/2)+1) ~ sum_dem, sum_dem > ((sum_all/2)+1) ~ sum_dem - (sum_all/2)+1), rWasted = case_when(sum_rep < ((sum_all/2)+1) ~ sum_rep, sum_rep > ((sum_all/2)+1) ~ sum_rep - (sum_all/2)+1), iWasted = case_when(sum_ind < ((sum_all/2)+1) ~ sum_ind, sum_ind > ((sum_all/2)+1) ~ sum_ind - (sum_all/2)+1)) |>
+  mutate(netWasted = abs(dWasted - rWasted - iWasted)) |>
+  mutate(efficiencyGap = netWasted/(sum_all))
+efficiencyvotes
 ```
 
 ```{r}
@@ -81,50 +120,167 @@ example_plot <- ggplot(mpg, aes(x = displ, y = hwy)) +
 #| include: false
 #| cache: true
 #| cache.extra: !expr knitr::knit_code$get("part-2")
-# Your code here.
+proposed_map <- st_read("C:/Users/mormo/Desktop/Stat-133-Fall-2026/Projects/Project 4/data/shapefiles/AB604/AB604.shp")
+precinct_map <- st_read("C:/Users/mormo/Desktop/Stat-133-Fall-2026/Projects/Project 4/data/shapefiles/srprec_state_g24_v01_shp.shp")
+joined <- clean_g24 |>
+  inner_join(precinct_map, by = "SRPREC_KEY") |>
+  st_as_sf()
+joined <- joined |>
+  st_transform(3310) |>          # switch to equal area projection first
+  st_set_precision(1) |>         # snap points to 1 m grid
+  st_make_valid() |>             # fix self-intersections/bow-ties
+  st_collection_extract("POLYGON")
+proposed_map <- proposed_map |>
+  st_transform(3310) |>
+  st_make_valid()
+hypothetical <- st_interpolate_aw(joined[c("CNGDEM01", "CNGDEM02", "CNGIND01", "CNGREP01", "CNGREP02")], proposed_map, extensive=TRUE)
+hypothetical <- hypothetical |>
+  mutate(winner = case_when(CNGDEM01 + CNGDEM02 > CNGREP01 + CNGREP02 ~ "Democrat", CNGDEM01 + CNGDEM02 < CNGREP01 + CNGREP02 ~ "Republican", .default = "Independent"))
+hypothetical_plot <- ggplot(data = hypothetical) + geom_sf(aes(fill = winner)) + scale_fill_manual(values = c("Democrat" = "blue", "Republican" = "red", "Independent" = "white")) + labs(title = "AB604 proposed map")
 ```
 
 ```{r}
 #| label: part-6
 #| include: false
-# Your code here.
+actual_map <- st_read("C:/Users/mormo/Desktop/Stat-133-Fall-2026/Projects/Project 4/data/shapefiles/tl_2024_06_cd119.shp")
+actual_map <- actual_map |>
+  st_transform(3310) |>
+  st_make_valid()
+results <- st_interpolate_aw(joined[c("CNGDEM01", "CNGDEM02", "CNGIND01", "CNGREP01", "CNGREP02")], actual_map, extensive=TRUE)
+results <- results |>
+  mutate(winner = case_when(CNGDEM01 + CNGDEM02 > CNGREP01 + CNGREP02 ~ "Democrat", CNGDEM01 + CNGDEM02 < CNGREP01 + CNGREP02 ~ "Republican", .default = "Independent"))
+results_plot <- ggplot(data = results) + geom_sf(aes(fill = winner)) + scale_fill_manual(values = c("Democrat" = "blue", "Republican" = "red", "Independent" = "white")) + labs(title = "2024 Election Map")
+
 ```
 
 # Results
 
-[Your answer here.]
+```{r}
+#| title: AB604 map vs 2024 results
+results_plot
+hypothetical_plot
+hypotheticalDem <- hypothetical |>
+  filter(winner == "Democrat") |>
+  nrow()
+hypotheticalRep <- hypothetical |>
+  filter(winner == "Republican") |>
+  nrow()
+resultsDem <- results |>
+  filter(winner == "Democrat") |>
+  nrow()
+resultsRep <- results |>
+  filter(winner == "Republican") |>
+  nrow()
+allWinners <- data.frame(type = c("Proposed Democrat Seats", "Proposed Republican Seats", "Actual Democrat Seats", "Actual Republican Seats"), count = c(hypotheticalDem, hypotheticalRep, resultsDem, resultsRep))
+allWinners
+
+results <- results |>
+  mutate(sum_dem = CNGDEM01 + CNGDEM02, sum_rep = CNGREP01 + CNGREP02, sum_ind = CNGIND01, sum_all = sum_dem + sum_rep + sum_ind) |>
+  mutate(demV = sum_dem / sum_all, repV = sum_rep / sum_all, indV = sum_ind / sum_all) 
+
+resultsSummary <- results |>
+  summarize(meandemV = mean(demV), mediandemV = median(demV), meanrepV = mean(repV), medianrepV = median(repV), meanindV = mean(indV), medianindV = median(indV)) |>
+  mutate(totaldemV = meandemV - mediandemV, totalrepV = meanrepV - medianrepV, totalindV = meanindV - medianindV)
+resultsSummary
+
+efficiencyResults <- results |>
+  mutate(dWasted = case_when(sum_dem < ((sum_all/2)+1) ~ sum_dem, sum_dem > ((sum_all/2)+1) ~ sum_dem - (sum_all/2)+1), rWasted = case_when(sum_rep < ((sum_all/2)+1) ~ sum_rep, sum_rep > ((sum_all/2)+1) ~ sum_rep - (sum_all/2)+1), iWasted = case_when(sum_ind < ((sum_all/2)+1) ~ sum_ind, sum_ind > ((sum_all/2)+1) ~ sum_ind - (sum_all/2)+1)) |>
+  mutate(netWasted = abs(dWasted - rWasted - iWasted)) |>
+  mutate(efficiencyGap = netWasted/(sum_all)) |>
+  select(demV, repV, indV, dWasted, rWasted, iWasted, netWasted, efficiencyGap)
+efficiencyResults
+
+```
 
 {{< page-code part-6 >}}
 
 # About the Data {scrolling="true"}
 
-[Your answer here.]
+In November of 2025, California voted for and amended Proposition 50 (also known as Assembly Bill 604 (or AB 604)) in response to Texas' congressional redistricting to allow more House seats to be issued to Republican-leaning representatives. This bill was titled the "Election Rigging Response Act", which refers to the method used to combat the Republican Party from gaining an unfair advantage in Congress with more seats. This allows California to redraw the districts to a newer map that will expire in 2030, which is long after Donald Trump's presidency has concluded in 2028. 
+The California Secretary of State publishes an extensive amount of data regarding the election, such as a complete Statement of Vote which outlines the total votes for president, senator, representative and state assembly from each congressional district, and even the total number of votes on each proposition.
+California's Statewide Database is hosted at the UC Berkeley School of Law, which is run by Karin Mac Donald at the university. It contains all information regarding redistricting in the state of California since 2001. They also collect data for each statewide election as a result of redistricting data.
+The order for geographic precincts from Congressional Districts (legislative boundaries, used for electing Representatives) to Counties (legal subdivisions) to SR Precincts (used for data tracking) to SV Precincts (local voting units, often small blocks within a city) to Census Blocks (which provide information on the population, which is usually bounded on streets and city blocks). This order is from largest to smallest.
 
 # Data Cleaning
 
-[Your answer here.]
+I cleaned the data set by first selecting all the Congressional District information contained within the csv. Afterward, I replaced the faulty data contained in asterisks to zero (which affected around 1974 rows), then converted the correct columns (which were the ones that referred to votes in congressional districts) to numeric values. Lastly, I removed the one row that contained the cluster of private votes (which were set as congressional district 0) to finalize the data set. 
 
 ```{r}
-#| title: "Example: delete this"
-example_plot
+#| title: "Cleaned Data"
+clean_g24
+```
+```{r}
+#| title: "Errors in data set"
+error
+dim(asterisks)
+```
+```{r}
+#| title: "Dimension of the cleaned data set"
+dimension
 ```
 
 {{< page-code part-2 >}}
 
 # Exploratory Analysis
 
-[Your answer here.]
+1. When you add up your precincts by district, do your totals agree with those in g24-results-by-district.xlsx? Where they don’t, why not?
+
+Looking at the values of the summary statistics in the clean_g24_group list, we can see that the totals are extremely close to the results in g24-results-by-district. I am noticing some discrepancies in the vote counts in the tens or hundreds, which may have been due to the removed data after filtering through the asterisked values in each row. There were 1974 rows with asterisks, so it is possible that most of the missing values were part of the asterisks.
+
+```{r}
+#| title: Total of All Votes in Each Congressional District
+clean_g24_group
+```
+
+
+```{r}
+#| title: How many precincts/counties/districts featured two candidates from the same party?
+same_party <- clean_g24_group |>
+  filter(((sum_dem == 0 & sum_rep != 0) | (sum_rep == 0 & sum_dem != 0)) & sum_ind == 0)
+same_party
+```
+
+This question can also be answered using the summary statistics above. We can see that districts 12, 16, 20, and 34 all had two candidates from the same party (as there are either 0 reported Republican votes or 0 reported Democratic votes in those districts).
+
+```{r}
+#| title: Which races were the closest?
+close_races <- clean_g24_group |>
+  mutate(difference = abs(sum_dem - sum_rep - sum_ind)) |>
+  arrange(difference)
+close_races
+```
+
+Judging by the sorted summary statistics, we can see that districts 13 and 45 had the closest races by 424 votes and 656 votes respectively.
 
 {{< page-code part-3 >}}
 
 # Partisan Advantage
 
-[Your answer here.]
+```{r}
+#| title: Mean-Median Score
+summaryvotes
+```
+
+```{r}
+#| title: Seats Won
+allseats
+```
+
+```{r}
+#| title: Efficiency Gap
+efficiencyvotes
+```
 
 {{< page-code part-4 >}}
 
 # Re-running the 2024 Election
 
-[Your answer here.]
+For this section, I used Approach A to simulate it. This approach runs on the assumption that each district is equally proportioned based on its area rather than the actual proportion that it contains (which is mentioned when running the command: st_interpolate_aw assumes attributes are constant or uniform over areas of x). The table printed in the results shows the estimated votes per each segment. The allocation should have kept every vote as the interpolation segment included extensive=TRUE, which keeps the addition uniform for each area rather than proportioned (which is what Approach A entails).
+
+```{r}
+#| title: Election Results
+results
+results_plot
+```
 
 {{< page-code part-5 >}}

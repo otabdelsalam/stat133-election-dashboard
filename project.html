@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Omar Abdelsalam">
+
+<title>Project 4</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="project_files/libs/clipboard/clipboard.min.js"></script>
+<script src="project_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="project_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="project_files/libs/quarto-html/popper.min.js"></script>
+<script src="project_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="project_files/libs/quarto-html/anchor.min.js"></script>
+<link href="project_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="project_files/libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="project_files/libs/quarto-html/quarto-syntax-highlighting-dark-b85bc7c33db8c58e0ec93c3465666fed.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="project_files/libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="project_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="project_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="project_files/libs/bootstrap/bootstrap-1ef7b6cfae2c73f857eeb3c08ca48c38.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="project_files/libs/bootstrap/bootstrap-dark-1ef7b6cfae2c73f857eeb3c08ca48c38.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
+<link href="project_files/libs/bootstrap/bootstrap-1ef7b6cfae2c73f857eeb3c08ca48c38.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script src="project_files/libs/quarto-dashboard/quarto-dashboard.js"></script>
+<script src="project_files/libs/quarto-dashboard/stickythead.js"></script>
+
+
+
+<script src="project_files/libs/quarto-dashboard/web-components.js" type="module"></script>
+<script src="project_files/libs/quarto-dashboard/components.js"></script>
+
+<script src="project_files/libs/quarto-contrib/page-code-1.0.0/page-code.js"></script>
+<link href="project_files/libs/quarto-contrib/page-code-1.0.0/page-code.css" rel="stylesheet">
+
+
+</head>
+
+<body class="quarto-dashboard dashboard-fill fullcontent quarto-light">
+
+<header id="quarto-dashboard-header">
+<nav class="navbar navbar-expand-md slim" data-bs-theme="dark">
+  <div class="navbar-container container-fluid">
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#dashboard-collapse" aria-controls="dashboard-collapse" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>    
+
+
+    <div class="navbar-brand-container">
+
+
+      <div class="navbar-title">
+        <div class="navbar-title-text"><a href="#">Project 4</a></div>
+        
+        <div class="navbar-author">Omar Abdelsalam</div>
+      </div>
+    </div>
+<div id="dashboard-collapse" class="navbar-collapse collapse"><ul class="navbar-nav navbar-nav-scroll me-auto" role="tablist"><li class="nav-item" role="presentation"><a id="tab-results" class="nav-link active" data-bs-toggle="tab" role="tab" data-bs-target="#results" data-scrolling="false" href="#results" aria-controls="results" aria-selected="true"><span class="nav-link-text">Results</span></a></li><li class="nav-item" role="presentation"><a id="tab-about-the-data" class="nav-link" data-bs-toggle="tab" role="tab" data-bs-target="#about-the-data" data-scrolling="true" href="#about-the-data" aria-controls="about-the-data" aria-selected="false"><span class="nav-link-text">About the Data</span></a></li><li class="nav-item" role="presentation"><a id="tab-data-cleaning" class="nav-link" data-bs-toggle="tab" role="tab" data-bs-target="#data-cleaning" data-scrolling="false" href="#data-cleaning" aria-controls="data-cleaning" aria-selected="false"><span class="nav-link-text">Data Cleaning</span></a></li><li class="nav-item" role="presentation"><a id="tab-exploratory-analysis" class="nav-link" data-bs-toggle="tab" role="tab" data-bs-target="#exploratory-analysis" data-scrolling="false" href="#exploratory-analysis" aria-controls="exploratory-analysis" aria-selected="false"><span class="nav-link-text">Exploratory Analysis</span></a></li><li class="nav-item" role="presentation"><a id="tab-partisan-advantage" class="nav-link" data-bs-toggle="tab" role="tab" data-bs-target="#partisan-advantage" data-scrolling="false" href="#partisan-advantage" aria-controls="partisan-advantage" aria-selected="false"><span class="nav-link-text">Partisan Advantage</span></a></li><li class="nav-item" role="presentation"><a id="tab-re-running-the-2024-election" class="nav-link" data-bs-toggle="tab" role="tab" data-bs-target="#re-running-the-2024-election" data-scrolling="false" href="#re-running-the-2024-election" aria-controls="re-running-the-2024-election" aria-selected="false"><span class="nav-link-text">Re-running the 2024 Election</span></a></li></ul></div></div>
+</nav>
+</header>
+<div class="page-layout-custom quarto-dashboard-content bslib-gap-spacing html-fill-container bslib-page-fill quarto-dashboard-pages">  
+
+<!--
+How this Dashboard is Organized
+
+Each part of the project is a page of your dashboard: a line beginning with
+a single #.
+
+A dashboard runs its code cells from top to bottom, so the Results page can
+only show objects that were created above it. Write the code for each part
+in its cell just below this comment, save what you want to show (a plot, a
+table, a number) as an object, and then print those objects on the pages.
+These cells have `include: false`, so they run but show nothing. The cell
+for Part 5 is marked `cache: true` because it is slow: it reruns only when
+you change it or the code in the Part 2 cell (that's its `cache.extra`
+line). If you change the files it reads, delete the `project_cache/`
+folder so that it reruns.
+
+How you lay out each page is up to you, using the rows, columns, cards, and
+value boxes from the Dashboards lecture.
+
+Each page with code ends with a line like `page-code part-2` in double
+curly braces. It adds a Code button to the right end of the navbar: while
+that page is showing, the button opens a window with the code from the
+cell labeled `part-2`, so you can show it when you're asked how you
+computed a result. Keep this line at the bottom of each page. If you
+split a part's code across several cells, list all of their labels on it,
+e.g. `page-code part-2 part-2b`. The button comes from the `_extensions/`
+folder; leave that folder in your repo.
+
+The Data Cleaning page shows all of this with a toy example from the
+built-in `mpg` data set: its code is in the `part-2` cell, its plot is
+printed on the page, and the Code button shows its code. Delete the
+example once you've seen how it works.
+
+Put every data file you download in `data/` (shapefiles in
+`data/shapefiles/`), and save any cleaned data you write in `data/clean/`.
+The `.gitignore` file keeps git from committing the downloads, which are
+too large for GitHub, but commits `data/clean/`. A data file saved anywhere
+else would be committed.
+
+Commit and push project.qmd, project.html (your dashboard), the
+project_files/ folder, the _extensions/ folder, and data/clean/.
+-->
+<div class="bslib-grid-item html-fill-item tab-content bslib-grid" data-layout="fill" style="display: grid; grid-template-rows: minmax(3em, 1fr); grid-auto-columns: minmax(0, 1fr);">
+<div id="results" class="dashboard-page tab-pane show active html-fill-item html-fill-container" data-orientation="rows" aria-labelledby="tab-results">
+<div class="html-fill-item html-fill-container bslib-grid" style="display: grid; grid-template-rows: minmax(3em, 1fr); grid-auto-columns: minmax(0, 1fr);">
+<div class="card cell html-fill-item html-fill-container bslib-card" data-title="AB604 map vs 2024 results" data-bslib-card-init="" data-require-bs-caller="card()" data-full-screen="false">
+<div class="card-header"><div class="card-title"><span style="display: inline">
+AB604 map vs 2024 results
+</span></div></div>
+<div class="card-body html-fill-item html-fill-container">
+<div class="cell-output-display html-fill-item html-fill-container">
+<img src="project_files/figure-html/unnamed-chunk-1-1.png" class="img-fluid quarto-dashboard-img-contain">
+</div>
+<div class="cell-output-display html-fill-item html-fill-container">
+<img src="project_files/figure-html/unnamed-chunk-1-2.png" class="img-fluid quarto-dashboard-img-contain">
+</div>
+<div class="cell-output cell-output-stdout html-fill-item html-fill-container">
+<pre><code>                       type count
+1   Proposed Democrat Seats    46
+2 Proposed Republican Seats     6
+3     Actual Democrat Seats    42
+4   Actual Republican Seats    10</code></pre>
+</div>
+<div class="cell-output cell-output-stdout html-fill-item html-fill-container">
+<pre><code>Simple feature collection with 1 feature and 9 fields
+Geometry type: MULTIPOLYGON
+Dimension:     XY
+Bounding box:  xmin: -380101.1 ymin: -605252.6 xmax: 540037.5 ymax: 450446.7
+Projected CRS: NAD83 / California Albers
+   meandemV mediandemV  meanrepV medianrepV    meanindV medianindV
+1 0.6107243  0.6312918 0.3851025  0.3687082 0.004173223          0
+                        geometry   totaldemV  totalrepV   totalindV
+1 MULTIPOLYGON (((-50597.34 -... -0.02056748 0.01639425 0.004173223</code></pre>
+</div>
+<div class="cell-output cell-output-stdout html-fill-item html-fill-container">
+<pre><code>Simple feature collection with 52 features and 8 fields
+Geometry type: GEOMETRY
+Dimension:     XY
+Bounding box:  xmin: -380101.1 ymin: -605252.6 xmax: 540037.5 ymax: 450446.7
+Projected CRS: NAD83 / California Albers
+First 10 features:
+           demV      repV indV     dWasted      rWasted iWasted netWasted
+1  0.3991686108 0.6008314    0 105659.3752  26690.92824       0  78968.45
+2  0.5971772320 0.4028228    0  24462.5292 101398.86378       0  76936.33
+3  0.7137344409 0.2862656    0  49336.7842  66077.96008       0  16741.18
+4  0.6410951863 0.3589048    0  51241.1827 130340.01163       0  79098.83
+5  0.5137591755 0.4862408    0   4167.4859 147241.05605       0 143073.57
+6  0.4995990178 0.5004010    0 106109.9200     86.16467       0 106023.76
+7  0.0001219358 0.9998781    0     36.7281 150568.55812       0 150531.83
+8  0.4449330192 0.5550670    0 193831.3695  23990.47220       0 169840.90
+9  0.5517631950 0.4482368    0  18827.5294 163025.93785       0 144198.41
+10 0.3377905173 0.6622095    0 120195.5378  57719.77841       0  62475.76
+   efficiencyGap                       geometry
+1     0.29833344 POLYGON ((157365.3 -322159,...
+2     0.30564156 POLYGON ((177857 -436343.1,...
+3     0.07252679 POLYGON ((152884.3 -481807....
+4     0.21780687 POLYGON ((249129.8 -571215,...
+5     0.47247835 POLYGON ((101073.1 -354807....
+6     0.49919333 POLYGON ((-137262 -43305.38...
+7     0.49975945 POLYGON ((3580.506 -182357....
+8     0.38986374 POLYGON ((-137623.7 132478....
+9     0.39647086 POLYGON ((-147837.9 -9600.5...
+10    0.17557822 POLYGON ((-310416.4 403676....</code></pre>
+</div>
+</div>
+<bslib-tooltip placement="auto" bsoptions="[]" data-require-bs-version="5" data-require-bs-caller="tooltip()">
+    <template>Expand</template>
+    <span class="bslib-full-screen-enter badge rounded-pill">
+        <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" style="height:1em;width:1em;" aria-hidden="true" role="img"><path d="M20 5C20 4.4 19.6 4 19 4H13C12.4 4 12 3.6 12 3C12 2.4 12.4 2 13 2H21C21.6 2 22 2.4 22 3V11C22 11.6 21.6 12 21 12C20.4 12 20 11.6 20 11V5ZM4 19C4 19.6 4.4 20 5 20H11C11.6 20 12 20.4 12 21C12 21.6 11.6 22 11 22H3C2.4 22 2 21.6 2 21V13C2 12.4 2.4 12 3 12C3.6 12 4 12.4 4 13V19Z"></path></svg>
+    </span>
+</bslib-tooltip><script data-bslib-card-init="">bslib.Card.initializeAllCards();</script></div>
+</div>
+</div>
+<div id="about-the-data" class="dashboard-page tab-pane grid-skip html-fill-item html-fill-container" data-scrolling="true" data-orientation="rows" aria-labelledby="tab-about-the-data">
+<div class="html-fill-item html-fill-container bslib-grid" style="display: grid; grid-template-rows: minmax(3em, max-content); grid-auto-columns: minmax(0, 1fr);">
+<div class="card html-fill-item html-fill-container bslib-card" data-fill="false" data-bslib-card-init="" data-require-bs-caller="card()" data-full-screen="false">
+<div class="card-body html-fill-item html-fill-container">
+<p>In November of 2025, California voted for and amended Proposition 50 (also known as Assembly Bill 604 (or AB 604)) in response to Texas’ congressional redistricting to allow more House seats to be issued to Republican-leaning representatives. This bill was titled the “Election Rigging Response Act”, which refers to the method used to combat the Republican Party from gaining an unfair advantage in Congress with more seats. This allows California to redraw the districts to a newer map that will expire in 2030, which is long after Donald Trump’s presidency has concluded in 2028. The California Secretary of State publishes an extensive amount of data regarding the election, such as a complete Statement of Vote which outlines the total votes for president, senator, representative and state assembly from each congressional district, and even the total number of votes on each proposition. California’s Statewide Database is hosted at the UC Berkeley School of Law, which is run by Karin Mac Donald at the university. It contains all information regarding redistricting in the state of California since 2001. They also collect data for each statewide election as a result of redistricting data. The order for geographic precincts from Congressional Districts (legislative boundaries, used for electing Representatives) to Counties (legal subdivisions) to SR Precincts (used for data tracking) to SV Precincts (local voting units, often small blocks within a city) to Census Blocks (which provide information on the population, which is usually bounded on streets and city blocks). This order is from largest to smallest.</p>
+</div>
+<bslib-tooltip placement="auto" bsoptions="[]" data-require-bs-version="5" data-require-bs-caller="tooltip()">
+    <template>Expand</template>
+    <span class="bslib-full-screen-enter badge rounded-pill">
+        <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" style="height:1em;width:1em;" aria-hidden="true" role="img"><path d="M20 5C20 4.4 19.6 4 19 4H13C12.4 4 12 3.6 12 3C12 2.4 12.4 2 13 2H21C21.6 2 22 2.4 22 3V11C22 11.6 21.6 12 21 12C20.4 12 20 11.6 20 11V5ZM4 19C4 19.6 4.4 20 5 20H11C11.6 20 12 20.4 12 21C12 21.6 11.6 22 11 22H3C2.4 22 2 21.6 2 21V13C2 12.4 2.4 12 3 12C3.6 12 4 12.4 4 13V19Z"></path></svg>
+    </span>
+</bslib-tooltip><script data-bslib-card-init="">bslib.Card.initializeAllCards();</script></div>
+</div>
+</div>
+<div id="data-cleaning" class="dashboard-page tab-pane grid-skip html-fill-item html-fill-container" data-orientation="rows" aria-labelledby="tab-data-cleaning">
+<div class="html-fill-item html-fill-container bslib-grid" style="display: grid; grid-template-rows: minmax(3em, max-content) minmax(3em, 1fr) minmax(3em, 1fr) minmax(3em, 1fr); grid-auto-columns: minmax(0, 1fr);">
+<div class="card html-fill-item html-fill-container bslib-card" data-fill="false" data-bslib-card-init="" data-require-bs-caller="card()" data-full-screen="false">
+<div class="card-body html-fill-item html-fill-container">
+<p>I cleaned the data set by first selecting all the Congressional District information contained within the csv. Afterward, I replaced the faulty data contained in asterisks to zero (which affected around 1974 rows), then converted the correct columns (which were the ones that referred to votes in congressional districts) to numeric values. Lastly, I removed the one row that contained the cluster of private votes (which were set as congressional district 0) to finalize the data set.</p>
+</div>
+<bslib-tooltip placement="auto" bsoptions="[]" data-require-bs-version="5" data-require-bs-caller="tooltip()">
+    <template>Expand</template>
+    <span class="bslib-full-screen-enter badge rounded-pill">
+        <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" style="height:1em;width:1em;" aria-hidden="true" role="img"><path d="M20 5C20 4.4 19.6 4 19 4H13C12.4 4 12 3.6 12 3C12 2.4 12.4 2 13 2H21C21.6 2 22 2.4 22 3V11C22 11.6 21.6 12 21 12C20.4 12 20 11.6 20 11V5ZM4 19C4 19.6 4.4 20 5 20H11C11.6 20 12 20.4 12 21C12 21.6 11.6 22 11 22H3C2.4 22 2 21.6 2 21V13C2 12.4 2.4 12 3 12C3.6 12 4 12.4 4 13V19Z"></path></svg>
+    </span>
+</bslib-tooltip><script data-bslib-card-init="">bslib.Card.initializeAllCards();</script></div>
+<div class="card cell html-fill-item html-fill-container bslib-card" data-title="Cleaned Data" data-bslib-card-init="" data-require-bs-caller="card()" data-full-screen="false">
+<div class="card-header"><div class="card-title"><span style="display: inline">
+Cleaned Data
+</span></div></div>
+<div class="card-body html-fill-item html-fill-container">
+<div class="cell-output cell-output-stdout html-fill-item html-fill-container">
+<pre><code># A tibble: 25,244 × 10
+   COUNTY FIPS  SRPREC SRPREC_KEY  district CNGDEM01 CNGDEM02 CNGIND01 CNGREP01
+   &lt;chr&gt;  &lt;chr&gt; &lt;chr&gt;  &lt;chr&gt;       &lt;chr&gt;       &lt;dbl&gt;    &lt;dbl&gt;    &lt;dbl&gt;    &lt;dbl&gt;
+ 1 1      06001 200100 06001200100 12           1770      873        0        0
+ 2 1      06001 200200 06001200200 12           1171      612        0        0
+ 3 1      06001 201400 06001201400 12           1827      837        0        0
+ 4 1      06001 202200 06001202200 12            227      131        0        0
+ 5 1      06001 202500 06001202500 12            322      227        0        0
+ 6 1      06001 202620 06001202620 12            519      447        0        0
+ 7 1      06001 203100 06001203100 12           1456      573        0        0
+ 8 1      06001 203500 06001203500 12            992      417        0        0
+ 9 1      06001 203800 06001203800 12           1258      442        0        0
+10 1      06001 203880 06001203880 12             19        4        0        0
+# ℹ 25,234 more rows
+# ℹ 1 more variable: CNGREP02 &lt;dbl&gt;</code></pre>
+</div>
+</div>
+<bslib-tooltip placement="auto" bsoptions="[]" data-require-bs-version="5" data-require-bs-caller="tooltip()">
+    <template>Expand</template>
+    <span class="bslib-full-screen-enter badge rounded-pill">
+        <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" style="height:1em;width:1em;" aria-hidden="true" role="img"><path d="M20 5C20 4.4 19.6 4 19 4H13C12.4 4 12 3.6 12 3C12 2.4 12.4 2 13 2H21C21.6 2 22 2.4 22 3V11C22 11.6 21.6 12 21 12C20.4 12 20 11.6 20 11V5ZM4 19C4 19.6 4.4 20 5 20H11C11.6 20 12 20.4 12 21C12 21.6 11.6 22 11 22H3C2.4 22 2 21.6 2 21V13C2 12.4 2.4 12 3 12C3.6 12 4 12.4 4 13V19Z"></path></svg>
+    </span>
+</bslib-tooltip><script data-bslib-card-init="">bslib.Card.initializeAllCards();</script></div>
+<div class="card cell html-fill-item html-fill-container bslib-card" data-title="Errors in data set" data-bslib-card-init="" data-require-bs-caller="card()" data-full-screen="false">
+<div class="card-header"><div class="card-title"><span style="display: inline">
+Errors in data set
+</span></div></div>
+<div class="card-body html-fill-item html-fill-container">
+<div class="cell-output cell-output-stdout html-fill-item html-fill-container">
+<pre><code># A tibble: 1 × 76
+  COUNTY FIPS  SRPREC ELECTION SRPREC_KEY GEO_TYPE ADDIST CDDIST SDDIST BEDIST
+   &lt;dbl&gt; &lt;chr&gt; &lt;chr&gt;  &lt;chr&gt;    &lt;chr&gt;      &lt;chr&gt;     &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;
+1     30 06059 99999  g24      0605999999 srprec        0      0      0      0
+# ℹ 66 more variables: TOTREG &lt;dbl&gt;, DEMREG &lt;dbl&gt;, REPREG &lt;dbl&gt;, AIPREG &lt;dbl&gt;,
+#   GRNREG &lt;dbl&gt;, LIBREG &lt;dbl&gt;, NLPREG &lt;dbl&gt;, REFREG &lt;dbl&gt;, DCLREG &lt;dbl&gt;,
+#   MSCREG &lt;dbl&gt;, TOTVOTE &lt;dbl&gt;, DEMVOTE &lt;dbl&gt;, REPVOTE &lt;dbl&gt;, AIPVOTE &lt;dbl&gt;,
+#   GRNVOTE &lt;dbl&gt;, LIBVOTE &lt;dbl&gt;, NLPVOTE &lt;dbl&gt;, REFVOTE &lt;dbl&gt;, DCLVOTE &lt;dbl&gt;,
+#   MSCVOTE &lt;dbl&gt;, PRCVOTE &lt;dbl&gt;, ABSVOTE &lt;dbl&gt;, ASSAIP01 &lt;chr&gt;,
+#   ASSDEM01 &lt;chr&gt;, ASSDEM02 &lt;chr&gt;, ASSREP01 &lt;chr&gt;, ASSREP02 &lt;chr&gt;,
+#   CNGDEM01 &lt;chr&gt;, CNGDEM02 &lt;chr&gt;, CNGIND01 &lt;chr&gt;, CNGREP01 &lt;chr&gt;, …</code></pre>
+</div>
+<div class="cell-output cell-output-stdout html-fill-item html-fill-container">
+<pre><code>[1] 1974   76</code></pre>
+</div>
+</div>
+<bslib-tooltip placement="auto" bsoptions="[]" data-require-bs-version="5" data-require-bs-caller="tooltip()">
+    <template>Expand</template>
+    <span class="bslib-full-screen-enter badge rounded-pill">
+        <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" style="height:1em;width:1em;" aria-hidden="true" role="img"><path d="M20 5C20 4.4 19.6 4 19 4H13C12.4 4 12 3.6 12 3C12 2.4 12.4 2 13 2H21C21.6 2 22 2.4 22 3V11C22 11.6 21.6 12 21 12C20.4 12 20 11.6 20 11V5ZM4 19C4 19.6 4.4 20 5 20H11C11.6 20 12 20.4 12 21C12 21.6 11.6 22 11 22H3C2.4 22 2 21.6 2 21V13C2 12.4 2.4 12 3 12C3.6 12 4 12.4 4 13V19Z"></path></svg>
+    </span>
+</bslib-tooltip><script data-bslib-card-init="">bslib.Card.initializeAllCards();</script></div>
+<div class="card cell html-fill-item html-fill-container bslib-card" data-title="Dimension of the cleaned data set" data-bslib-card-init="" data-require-bs-caller="card()" data-full-screen="false">
+<div class="card-header"><div class="card-title"><span style="display: inline">
+Dimension of the cleaned data set
+</span></div></div>
+<div class="card-body html-fill-item html-fill-container">
+<div class="cell-output cell-output-stdout html-fill-item html-fill-container">
+<pre><code>[1] 25244    10</code></pre>
+</div>
+</div>
+<bslib-tooltip placement="auto" bsoptions="[]" data-require-bs-version="5" data-require-bs-caller="tooltip()">
+    <template>Expand</template>
+    <span class="bslib-full-screen-enter badge rounded-pill">
+        <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" style="height:1em;width:1em;" aria-hidden="true" role="img"><path d="M20 5C20 4.4 19.6 4 19 4H13C12.4 4 12 3.6 12 3C12 2.4 12.4 2 13 2H21C21.6 2 22 2.4 22 3V11C22 11.6 21.6 12 21 12C20.4 12 20 11.6 20 11V5ZM4 19C4 19.6 4.4 20 5 20H11C11.6 20 12 20.4 12 21C12 21.6 11.6 22 11 22H3C2.4 22 2 21.6 2 21V13C2 12.4 2.4 12 3 12C3.6 12 4 12.4 4 13V19Z"></path></svg>
+    </span>
+</bslib-tooltip><script data-bslib-card-init="">bslib.Card.initializeAllCards();</script></div>
+</div>
+</div>
+<div id="exploratory-analysis" class="dashboard-page tab-pane grid-skip html-fill-item html-fill-container" data-orientation="rows" aria-labelledby="tab-exploratory-analysis">
+<div class="html-fill-item html-fill-container bslib-grid" style="display: grid; grid-template-rows: minmax(3em, max-content) minmax(3em, 1fr) minmax(3em, 1fr) minmax(3em, max-content) minmax(3em, 1fr) minmax(3em, max-content); grid-auto-columns: minmax(0, 1fr);">
+<div class="card html-fill-item html-fill-container bslib-card" data-fill="false" data-bslib-card-init="" data-require-bs-caller="card()" data-full-screen="false">
+<div class="card-body html-fill-item html-fill-container">
+<ol type="1">
+<li>When you add up your precincts by district, do your totals agree with those in g24-results-by-district.xlsx? Where they don’t, why not?</li>
+</ol>
+<p>Looking at the values of the summary statistics in the clean_g24_group list, we can see that the totals are extremely close to the results in g24-results-by-district. I am noticing some discrepancies in the vote counts in the tens or hundreds, which may have been due to the removed data after filtering through the asterisked values in each row. There were 1974 rows with asterisks, so it is possible that most of the missing values were part of the asterisks.</p>
+</div>
+<bslib-tooltip placement="auto" bsoptions="[]" data-require-bs-version="5" data-require-bs-caller="tooltip()">
+    <template>Expand</template>
+    <span class="bslib-full-screen-enter badge rounded-pill">
+        <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" style="height:1em;width:1em;" aria-hidden="true" role="img"><path d="M20 5C20 4.4 19.6 4 19 4H13C12.4 4 12 3.6 12 3C12 2.4 12.4 2 13 2H21C21.6 2 22 2.4 22 3V11C22 11.6 21.6 12 21 12C20.4 12 20 11.6 20 11V5ZM4 19C4 19.6 4.4 20 5 20H11C11.6 20 12 20.4 12 21C12 21.6 11.6 22 11 22H3C2.4 22 2 21.6 2 21V13C2 12.4 2.4 12 3 12C3.6 12 4 12.4 4 13V19Z"></path></svg>
+    </span>
+</bslib-tooltip><script data-bslib-card-init="">bslib.Card.initializeAllCards();</script></div>
+<div class="card cell html-fill-item html-fill-container bslib-card" data-title="Total of All Votes in Each Congressional District" data-bslib-card-init="" data-require-bs-caller="card()" data-full-screen="false">
+<div class="card-header"><div class="card-title"><span style="display: inline">
+Total of All Votes in Each Congressional District
+</span></div></div>
+<div class="card-body html-fill-item html-fill-container">
+<div class="cell-output cell-output-stdout html-fill-item html-fill-container">
+<pre><code># A tibble: 52 × 5
+   district sum_dem sum_ind sum_rep sum_all
+   &lt;chr&gt;      &lt;dbl&gt;   &lt;dbl&gt;   &lt;dbl&gt;   &lt;dbl&gt;
+ 1 1         110615       0  208536  319151
+ 2 10        242122       0  122039  364161
+ 3 11        274795       0   64315  339110
+ 4 12        283008       0       0  283008
+ 5 13        105265       0  104841  210106
+ 6 14        187205       0   89081  276286
+ 7 15        211628       0   77883  289511
+ 8 16        308400       0       0  308400
+ 9 17        172444       0   82411  254855
+10 18        147638       0   80790  228428
+# ℹ 42 more rows</code></pre>
+</div>
+</div>
+<bslib-tooltip placement="auto" bsoptions="[]" data-require-bs-version="5" data-require-bs-caller="tooltip()">
+    <template>Expand</template>
+    <span class="bslib-full-screen-enter badge rounded-pill">
+        <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" style="height:1em;width:1em;" aria-hidden="true" role="img"><path d="M20 5C20 4.4 19.6 4 19 4H13C12.4 4 12 3.6 12 3C12 2.4 12.4 2 13 2H21C21.6 2 22 2.4 22 3V11C22 11.6 21.6 12 21 12C20.4 12 20 11.6 20 11V5ZM4 19C4 19.6 4.4 20 5 20H11C11.6 20 12 20.4 12 21C12 21.6 11.6 22 11 22H3C2.4 22 2 21.6 2 21V13C2 12.4 2.4 12 3 12C3.6 12 4 12.4 4 13V19Z"></path></svg>
+    </span>
+</bslib-tooltip><script data-bslib-card-init="">bslib.Card.initializeAllCards();</script></div>
+<div class="card cell html-fill-item html-fill-container bslib-card" data-title="How many precincts/counties/districts featured two candidates from the same party?" data-bslib-card-init="" data-require-bs-caller="card()" data-full-screen="false">
+<div class="card-header"><div class="card-title"><span style="display: inline">
+How many precincts/counties/districts featured two candidates from the same party?
+</span></div></div>
+<div class="card-body html-fill-item html-fill-container">
+<div class="cell-output cell-output-stdout html-fill-item html-fill-container">
+<pre><code># A tibble: 4 × 5
+  district sum_dem sum_ind sum_rep sum_all
+  &lt;chr&gt;      &lt;dbl&gt;   &lt;dbl&gt;   &lt;dbl&gt;   &lt;dbl&gt;
+1 12        283008       0       0  283008
+2 16        308400       0       0  308400
+3 20             0       0  288627  288627
+4 34        189410       0       0  189410</code></pre>
+</div>
+</div>
+<bslib-tooltip placement="auto" bsoptions="[]" data-require-bs-version="5" data-require-bs-caller="tooltip()">
+    <template>Expand</template>
+    <span class="bslib-full-screen-enter badge rounded-pill">
+        <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" style="height:1em;width:1em;" aria-hidden="true" role="img"><path d="M20 5C20 4.4 19.6 4 19 4H13C12.4 4 12 3.6 12 3C12 2.4 12.4 2 13 2H21C21.6 2 22 2.4 22 3V11C22 11.6 21.6 12 21 12C20.4 12 20 11.6 20 11V5ZM4 19C4 19.6 4.4 20 5 20H11C11.6 20 12 20.4 12 21C12 21.6 11.6 22 11 22H3C2.4 22 2 21.6 2 21V13C2 12.4 2.4 12 3 12C3.6 12 4 12.4 4 13V19Z"></path></svg>
+    </span>
+</bslib-tooltip><script data-bslib-card-init="">bslib.Card.initializeAllCards();</script></div>
+<div class="card html-fill-item html-fill-container bslib-card" data-fill="false" data-bslib-card-init="" data-require-bs-caller="card()" data-full-screen="false">
+<div class="card-body html-fill-item html-fill-container">
+<p>This question can also be answered using the summary statistics above. We can see that districts 12, 16, 20, and 34 all had two candidates from the same party (as there are either 0 reported Republican votes or 0 reported Democratic votes in those districts).</p>
+</div>
+<bslib-tooltip placement="auto" bsoptions="[]" data-require-bs-version="5" data-require-bs-caller="tooltip()">
+    <template>Expand</template>
+    <span class="bslib-full-screen-enter badge rounded-pill">
+        <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" style="height:1em;width:1em;" aria-hidden="true" role="img"><path d="M20 5C20 4.4 19.6 4 19 4H13C12.4 4 12 3.6 12 3C12 2.4 12.4 2 13 2H21C21.6 2 22 2.4 22 3V11C22 11.6 21.6 12 21 12C20.4 12 20 11.6 20 11V5ZM4 19C4 19.6 4.4 20 5 20H11C11.6 20 12 20.4 12 21C12 21.6 11.6 22 11 22H3C2.4 22 2 21.6 2 21V13C2 12.4 2.4 12 3 12C3.6 12 4 12.4 4 13V19Z"></path></svg>
+    </span>
+</bslib-tooltip><script data-bslib-card-init="">bslib.Card.initializeAllCards();</script></div>
+<div class="card cell html-fill-item html-fill-container bslib-card" data-title="Which races were the closest?" data-bslib-card-init="" data-require-bs-caller="card()" data-full-screen="false">
+<div class="card-header"><div class="card-title"><span style="display: inline">
+Which races were the closest?
+</span></div></div>
+<div class="card-body html-fill-item html-fill-container">
+<div class="cell-output cell-output-stdout html-fill-item html-fill-container">
+<pre><code># A tibble: 52 × 6
+   district sum_dem sum_ind sum_rep sum_all difference
+   &lt;chr&gt;      &lt;dbl&gt;   &lt;dbl&gt;   &lt;dbl&gt;   &lt;dbl&gt;      &lt;dbl&gt;
+ 1 13        105265       0  104841  210106        424
+ 2 45        158238       0  157582  315820        656
+ 3 27        153989       0  145960  299949       8029
+ 4 9         130139       0  121119  251258       9020
+ 5 21        102764       0   92650  195414      10114
+ 6 47        181701       0  171505  353206      10196
+ 7 22         77983       0   89322  167305      11339
+ 8 41        171170       0  183091  354261      11921
+ 9 49        197342       0  180894  378236      16448
+10 25        137683       0  107034  244717      30649
+# ℹ 42 more rows</code></pre>
+</div>
+</div>
+<bslib-tooltip placement="auto" bsoptions="[]" data-require-bs-version="5" data-require-bs-caller="tooltip()">
+    <template>Expand</template>
+    <span class="bslib-full-screen-enter badge rounded-pill">
+        <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" style="height:1em;width:1em;" aria-hidden="true" role="img"><path d="M20 5C20 4.4 19.6 4 19 4H13C12.4 4 12 3.6 12 3C12 2.4 12.4 2 13 2H21C21.6 2 22 2.4 22 3V11C22 11.6 21.6 12 21 12C20.4 12 20 11.6 20 11V5ZM4 19C4 19.6 4.4 20 5 20H11C11.6 20 12 20.4 12 21C12 21.6 11.6 22 11 22H3C2.4 22 2 21.6 2 21V13C2 12.4 2.4 12 3 12C3.6 12 4 12.4 4 13V19Z"></path></svg>
+    </span>
+</bslib-tooltip><script data-bslib-card-init="">bslib.Card.initializeAllCards();</script></div>
+<div class="card html-fill-item html-fill-container bslib-card" data-fill="false" data-bslib-card-init="" data-require-bs-caller="card()" data-full-screen="false">
+<div class="card-body html-fill-item html-fill-container">
+<p>Judging by the sorted summary statistics, we can see that districts 13 and 45 had the closest races by 424 votes and 656 votes respectively.</p>
+</div>
+<bslib-tooltip placement="auto" bsoptions="[]" data-require-bs-version="5" data-require-bs-caller="tooltip()">
+    <template>Expand</template>
+    <span class="bslib-full-screen-enter badge rounded-pill">
+        <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" style="height:1em;width:1em;" aria-hidden="true" role="img"><path d="M20 5C20 4.4 19.6 4 19 4H13C12.4 4 12 3.6 12 3C12 2.4 12.4 2 13 2H21C21.6 2 22 2.4 22 3V11C22 11.6 21.6 12 21 12C20.4 12 20 11.6 20 11V5ZM4 19C4 19.6 4.4 20 5 20H11C11.6 20 12 20.4 12 21C12 21.6 11.6 22 11 22H3C2.4 22 2 21.6 2 21V13C2 12.4 2.4 12 3 12C3.6 12 4 12.4 4 13V19Z"></path></svg>
+    </span>
+</bslib-tooltip><script data-bslib-card-init="">bslib.Card.initializeAllCards();</script></div>
+</div>
+</div>
+<div id="partisan-advantage" class="dashboard-page tab-pane grid-skip html-fill-item html-fill-container" data-orientation="rows" aria-labelledby="tab-partisan-advantage">
+<div class="html-fill-item html-fill-container bslib-grid" style="display: grid; grid-template-rows: minmax(3em, 1fr) minmax(3em, 1fr) minmax(3em, 1fr); grid-auto-columns: minmax(0, 1fr);">
+<div class="card cell html-fill-item html-fill-container bslib-card" data-title="Mean-Median Score" data-bslib-card-init="" data-require-bs-caller="card()" data-full-screen="false">
+<div class="card-header"><div class="card-title"><span style="display: inline">
+Mean-Median Score
+</span></div></div>
+<div class="card-body html-fill-item html-fill-container">
+<div class="cell-output cell-output-stdout html-fill-item html-fill-container">
+<pre><code># A tibble: 1 × 9
+  meandemV mediandemV meanrepV medianrepV meanindV medianindV totaldemV
+     &lt;dbl&gt;      &lt;dbl&gt;    &lt;dbl&gt;      &lt;dbl&gt;    &lt;dbl&gt;      &lt;dbl&gt;     &lt;dbl&gt;
+1    0.611      0.631    0.385      0.369  0.00417          0   -0.0195
+# ℹ 2 more variables: totalrepV &lt;dbl&gt;, totalindV &lt;dbl&gt;</code></pre>
+</div>
+</div>
+<bslib-tooltip placement="auto" bsoptions="[]" data-require-bs-version="5" data-require-bs-caller="tooltip()">
+    <template>Expand</template>
+    <span class="bslib-full-screen-enter badge rounded-pill">
+        <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" style="height:1em;width:1em;" aria-hidden="true" role="img"><path d="M20 5C20 4.4 19.6 4 19 4H13C12.4 4 12 3.6 12 3C12 2.4 12.4 2 13 2H21C21.6 2 22 2.4 22 3V11C22 11.6 21.6 12 21 12C20.4 12 20 11.6 20 11V5ZM4 19C4 19.6 4.4 20 5 20H11C11.6 20 12 20.4 12 21C12 21.6 11.6 22 11 22H3C2.4 22 2 21.6 2 21V13C2 12.4 2.4 12 3 12C3.6 12 4 12.4 4 13V19Z"></path></svg>
+    </span>
+</bslib-tooltip><script data-bslib-card-init="">bslib.Card.initializeAllCards();</script></div>
+<div class="card cell html-fill-item html-fill-container bslib-card" data-title="Seats Won" data-bslib-card-init="" data-require-bs-caller="card()" data-full-screen="false">
+<div class="card-header"><div class="card-title"><span style="display: inline">
+Seats Won
+</span></div></div>
+<div class="card-body html-fill-item html-fill-container">
+<div class="cell-output cell-output-stdout html-fill-item html-fill-container">
+<pre><code>        party seatcount
+1    Democrat        43
+2  Republican         9
+3 Independent         0</code></pre>
+</div>
+</div>
+<bslib-tooltip placement="auto" bsoptions="[]" data-require-bs-version="5" data-require-bs-caller="tooltip()">
+    <template>Expand</template>
+    <span class="bslib-full-screen-enter badge rounded-pill">
+        <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" style="height:1em;width:1em;" aria-hidden="true" role="img"><path d="M20 5C20 4.4 19.6 4 19 4H13C12.4 4 12 3.6 12 3C12 2.4 12.4 2 13 2H21C21.6 2 22 2.4 22 3V11C22 11.6 21.6 12 21 12C20.4 12 20 11.6 20 11V5ZM4 19C4 19.6 4.4 20 5 20H11C11.6 20 12 20.4 12 21C12 21.6 11.6 22 11 22H3C2.4 22 2 21.6 2 21V13C2 12.4 2.4 12 3 12C3.6 12 4 12.4 4 13V19Z"></path></svg>
+    </span>
+</bslib-tooltip><script data-bslib-card-init="">bslib.Card.initializeAllCards();</script></div>
+<div class="card cell html-fill-item html-fill-container bslib-card" data-title="Efficiency Gap" data-bslib-card-init="" data-require-bs-caller="card()" data-full-screen="false">
+<div class="card-header"><div class="card-title"><span style="display: inline">
+Efficiency Gap
+</span></div></div>
+<div class="card-body html-fill-item html-fill-container">
+<div class="cell-output cell-output-stdout html-fill-item html-fill-container">
+<pre><code># A tibble: 52 × 10
+   district sum_dem sum_ind sum_rep sum_all dWasted rWasted iWasted netWasted
+   &lt;chr&gt;      &lt;dbl&gt;   &lt;dbl&gt;   &lt;dbl&gt;   &lt;dbl&gt;   &lt;dbl&gt;   &lt;dbl&gt;   &lt;dbl&gt;     &lt;dbl&gt;
+ 1 1         110615       0  208536  319151 110615   48962.       0    61654.
+ 2 10        242122       0  122039  364161  60042. 122039        0    61996.
+ 3 11        274795       0   64315  339110 105241   64315        0    40926 
+ 4 12        283008       0       0  283008 141505       0        0   141505 
+ 5 13        105265       0  104841  210106    213  104841        0   104628 
+ 6 14        187205       0   89081  276286  49063   89081        0    40018 
+ 7 15        211628       0   77883  289511  66874.  77883        0    11010.
+ 8 16        308400       0       0  308400 154201       0        0   154201 
+ 9 17        172444       0   82411  254855  45018.  82411        0    37394.
+10 18        147638       0   80790  228428  33425   80790        0    47365 
+# ℹ 42 more rows
+# ℹ 1 more variable: efficiencyGap &lt;dbl&gt;</code></pre>
+</div>
+</div>
+<bslib-tooltip placement="auto" bsoptions="[]" data-require-bs-version="5" data-require-bs-caller="tooltip()">
+    <template>Expand</template>
+    <span class="bslib-full-screen-enter badge rounded-pill">
+        <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" style="height:1em;width:1em;" aria-hidden="true" role="img"><path d="M20 5C20 4.4 19.6 4 19 4H13C12.4 4 12 3.6 12 3C12 2.4 12.4 2 13 2H21C21.6 2 22 2.4 22 3V11C22 11.6 21.6 12 21 12C20.4 12 20 11.6 20 11V5ZM4 19C4 19.6 4.4 20 5 20H11C11.6 20 12 20.4 12 21C12 21.6 11.6 22 11 22H3C2.4 22 2 21.6 2 21V13C2 12.4 2.4 12 3 12C3.6 12 4 12.4 4 13V19Z"></path></svg>
+    </span>
+</bslib-tooltip><script data-bslib-card-init="">bslib.Card.initializeAllCards();</script></div>
+</div>
+</div>
+<div id="re-running-the-2024-election" class="dashboard-page tab-pane grid-skip html-fill-item html-fill-container" data-orientation="rows" aria-labelledby="tab-re-running-the-2024-election">
+<div class="html-fill-item html-fill-container bslib-grid" style="display: grid; grid-template-rows: minmax(3em, max-content) minmax(3em, 1fr); grid-auto-columns: minmax(0, 1fr);">
+<div class="card html-fill-item html-fill-container bslib-card" data-fill="false" data-bslib-card-init="" data-require-bs-caller="card()" data-full-screen="false">
+<div class="card-body html-fill-item html-fill-container">
+<p>For this section, I used Approach A to simulate it. This approach runs on the assumption that each district is equally proportioned based on its area rather than the actual proportion that it contains (which is mentioned when running the command: st_interpolate_aw assumes attributes are constant or uniform over areas of x). The table printed in the results shows the estimated votes per each segment. The allocation should have kept every vote as the interpolation segment included extensive=TRUE, which keeps the addition uniform for each area rather than proportioned (which is what Approach A entails).</p>
+</div>
+<bslib-tooltip placement="auto" bsoptions="[]" data-require-bs-version="5" data-require-bs-caller="tooltip()">
+    <template>Expand</template>
+    <span class="bslib-full-screen-enter badge rounded-pill">
+        <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" style="height:1em;width:1em;" aria-hidden="true" role="img"><path d="M20 5C20 4.4 19.6 4 19 4H13C12.4 4 12 3.6 12 3C12 2.4 12.4 2 13 2H21C21.6 2 22 2.4 22 3V11C22 11.6 21.6 12 21 12C20.4 12 20 11.6 20 11V5ZM4 19C4 19.6 4.4 20 5 20H11C11.6 20 12 20.4 12 21C12 21.6 11.6 22 11 22H3C2.4 22 2 21.6 2 21V13C2 12.4 2.4 12 3 12C3.6 12 4 12.4 4 13V19Z"></path></svg>
+    </span>
+</bslib-tooltip><script data-bslib-card-init="">bslib.Card.initializeAllCards();</script></div>
+<div class="card cell html-fill-item html-fill-container bslib-card" data-title="Election Results" data-bslib-card-init="" data-require-bs-caller="card()" data-full-screen="false">
+<div class="card-header"><div class="card-title"><span style="display: inline">
+Election Results
+</span></div></div>
+<div class="card-body html-fill-item html-fill-container">
+<div class="cell-output cell-output-stdout html-fill-item html-fill-container">
+<pre><code>Simple feature collection with 52 features and 13 fields
+Attribute-geometry relationships: aggregate (5), NAs (8)
+Geometry type: GEOMETRY
+Dimension:     XY
+Bounding box:  xmin: -380101.1 ymin: -605252.6 xmax: 540037.5 ymax: 450446.7
+Projected CRS: NAD83 / California Albers
+First 10 features:
+      CNGDEM01 CNGDEM02 CNGIND01  CNGREP01     CNGREP02
+1  105659.3752        0        0 159039.15 7.857407e-02
+2  150321.9222        0        0 101398.86 0.000000e+00
+3  164749.5285        0        0  66077.96 0.000000e+00
+4  232820.3770        0        0 130340.01 0.000000e+00
+5  155574.0278        0        0 147241.04 1.882894e-02
+6  106109.9200        0        0 106280.23 1.873224e-02
+7      36.7281        0        0 107039.97 1.941319e+05
+8  193831.3695        0        0 241810.31 3.206043e-03
+9  200678.9967        0        0 163025.94 0.000000e+00
+10 120195.5378        0        0 235633.09 0.000000e+00
+                         geometry     winner     sum_dem   sum_rep sum_ind
+1  POLYGON ((157365.3 -322159,... Republican 105659.3752 159039.23       0
+2  POLYGON ((177857 -436343.1,...   Democrat 150321.9222 101398.86       0
+3  POLYGON ((152884.3 -481807....   Democrat 164749.5285  66077.96       0
+4  POLYGON ((249129.8 -571215,...   Democrat 232820.3770 130340.01       0
+5  POLYGON ((101073.1 -354807....   Democrat 155574.0278 147241.06       0
+6  POLYGON ((-137262 -43305.38... Republican 106109.9200 106280.25       0
+7  POLYGON ((3580.506 -182357.... Republican     36.7281 301171.84       0
+8  POLYGON ((-137623.7 132478.... Republican 193831.3695 241810.31       0
+9  POLYGON ((-147837.9 -9600.5...   Democrat 200678.9967 163025.94       0
+10 POLYGON ((-310416.4 403676.... Republican 120195.5378 235633.09       0
+    sum_all         demV      repV indV
+1  264698.6 0.3991686108 0.6008314    0
+2  251720.8 0.5971772320 0.4028228    0
+3  230827.5 0.7137344409 0.2862656    0
+4  363160.4 0.6410951863 0.3589048    0
+5  302815.1 0.5137591755 0.4862408    0
+6  212390.2 0.4995990178 0.5004010    0
+7  301208.6 0.0001219358 0.9998781    0
+8  435641.7 0.4449330192 0.5550670    0
+9  363704.9 0.5517631950 0.4482368    0
+10 355828.6 0.3377905173 0.6622095    0</code></pre>
+</div>
+<div class="cell-output-display html-fill-item html-fill-container">
+<img src="project_files/figure-html/unnamed-chunk-11-1.png" class="img-fluid quarto-dashboard-img-contain">
+</div>
+</div>
+<bslib-tooltip placement="auto" bsoptions="[]" data-require-bs-version="5" data-require-bs-caller="tooltip()">
+    <template>Expand</template>
+    <span class="bslib-full-screen-enter badge rounded-pill">
+        <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" style="height:1em;width:1em;" aria-hidden="true" role="img"><path d="M20 5C20 4.4 19.6 4 19 4H13C12.4 4 12 3.6 12 3C12 2.4 12.4 2 13 2H21C21.6 2 22 2.4 22 3V11C22 11.6 21.6 12 21 12C20.4 12 20 11.6 20 11V5ZM4 19C4 19.6 4.4 20 5 20H11C11.6 20 12 20.4 12 21C12 21.6 11.6 22 11 22H3C2.4 22 2 21.6 2 21V13C2 12.4 2.4 12 3 12C3.6 12 4 12.4 4 13V19Z"></path></svg>
+    </span>
+</bslib-tooltip><script data-bslib-card-init="">bslib.Card.initializeAllCards();</script></div>
+<div id="3ade8a4a-fb1d-4a6c-8409-ac45482d5fc9" class="hidden html-fill-item html-fill-container">
+
+</div>
+</div>
+</div>
+</div>
+
+
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /container fluid -->
+<script type="application/json" class="page-code-data">{"blocks":[{"html":"<div class=\"sourceCode\" id=\"page-code-1-1-cb1\"><pre\nclass=\"sourceCode r\"><code class=\"sourceCode r\"><span id=\"page-code-1-1-cb1-1\"><a href=\"#page-code-1-1-cb1-1\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>actual_map <span class=\"ot\">&lt;-<\/span> <span class=\"fu\">st_read<\/span>(<span class=\"st\">&quot;C:/Users/mormo/Desktop/Stat-133-Fall-2026/Projects/Project 4/data/shapefiles/tl_2024_06_cd119.shp&quot;<\/span>)<\/span>\n<span id=\"page-code-1-1-cb1-2\"><a href=\"#page-code-1-1-cb1-2\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>actual_map <span class=\"ot\">&lt;-<\/span> actual_map <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-1-1-cb1-3\"><a href=\"#page-code-1-1-cb1-3\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">st_transform<\/span>(<span class=\"dv\">3310<\/span>) <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-1-1-cb1-4\"><a href=\"#page-code-1-1-cb1-4\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">st_make_valid<\/span>()<\/span>\n<span id=\"page-code-1-1-cb1-5\"><a href=\"#page-code-1-1-cb1-5\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>results <span class=\"ot\">&lt;-<\/span> <span class=\"fu\">st_interpolate_aw<\/span>(joined[<span class=\"fu\">c<\/span>(<span class=\"st\">&quot;CNGDEM01&quot;<\/span>, <span class=\"st\">&quot;CNGDEM02&quot;<\/span>, <span class=\"st\">&quot;CNGIND01&quot;<\/span>, <span class=\"st\">&quot;CNGREP01&quot;<\/span>, <span class=\"st\">&quot;CNGREP02&quot;<\/span>)], actual_map, <span class=\"at\">extensive=<\/span><span class=\"cn\">TRUE<\/span>)<\/span>\n<span id=\"page-code-1-1-cb1-6\"><a href=\"#page-code-1-1-cb1-6\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>results <span class=\"ot\">&lt;-<\/span> results <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-1-1-cb1-7\"><a href=\"#page-code-1-1-cb1-7\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">mutate<\/span>(<span class=\"at\">winner =<\/span> <span class=\"fu\">case_when<\/span>(CNGDEM01 <span class=\"sc\">+<\/span> CNGDEM02 <span class=\"sc\">&gt;<\/span> CNGREP01 <span class=\"sc\">+<\/span> CNGREP02 <span class=\"sc\">~<\/span> <span class=\"st\">&quot;Democrat&quot;<\/span>, CNGDEM01 <span class=\"sc\">+<\/span> CNGDEM02 <span class=\"sc\">&lt;<\/span> CNGREP01 <span class=\"sc\">+<\/span> CNGREP02 <span class=\"sc\">~<\/span> <span class=\"st\">&quot;Republican&quot;<\/span>, <span class=\"at\">.default =<\/span> <span class=\"st\">&quot;Independent&quot;<\/span>))<\/span>\n<span id=\"page-code-1-1-cb1-8\"><a href=\"#page-code-1-1-cb1-8\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>results_plot <span class=\"ot\">&lt;-<\/span> <span class=\"fu\">ggplot<\/span>(<span class=\"at\">data =<\/span> results) <span class=\"sc\">+<\/span> <span class=\"fu\">geom_sf<\/span>(<span class=\"fu\">aes<\/span>(<span class=\"at\">fill =<\/span> winner)) <span class=\"sc\">+<\/span> <span class=\"fu\">scale_fill_manual<\/span>(<span class=\"at\">values =<\/span> <span class=\"fu\">c<\/span>(<span class=\"st\">&quot;Democrat&quot;<\/span> <span class=\"ot\">=<\/span> <span class=\"st\">&quot;blue&quot;<\/span>, <span class=\"st\">&quot;Republican&quot;<\/span> <span class=\"ot\">=<\/span> <span class=\"st\">&quot;red&quot;<\/span>, <span class=\"st\">&quot;Independent&quot;<\/span> <span class=\"ot\">=<\/span> <span class=\"st\">&quot;white&quot;<\/span>)) <span class=\"sc\">+<\/span> <span class=\"fu\">labs<\/span>(<span class=\"at\">title =<\/span> <span class=\"st\">&quot;2024 Election Map&quot;<\/span>)<\/span><\/code><\/pre><\/div>","label":"part-6"}],"page":"Results"}</script>
+<script type="application/json" class="page-code-data">{"blocks":[{"html":"<div class=\"sourceCode\" id=\"page-code-2-1-cb1\"><pre\nclass=\"sourceCode r\"><code class=\"sourceCode r\"><span id=\"page-code-2-1-cb1-1\"><a href=\"#page-code-2-1-cb1-1\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><span class=\"co\"># Your code here.<\/span><\/span>\n<span id=\"page-code-2-1-cb1-2\"><a href=\"#page-code-2-1-cb1-2\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>g24_sov_data <span class=\"ot\">&lt;-<\/span> <span class=\"fu\">read_csv<\/span>(<span class=\"st\">&quot;C:/Users/mormo/Desktop/Stat-133-Fall-2026/Projects/Project 4/data/state_g24_sov_data_by_g24_srprec.csv&quot;<\/span>)<\/span>\n<span id=\"page-code-2-1-cb1-3\"><a href=\"#page-code-2-1-cb1-3\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>clean_g24 <span class=\"ot\">&lt;-<\/span> g24_sov_data <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-2-1-cb1-4\"><a href=\"#page-code-2-1-cb1-4\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">select<\/span>(<span class=\"dv\">1<\/span>, <span class=\"dv\">2<\/span>, <span class=\"dv\">3<\/span>, <span class=\"dv\">5<\/span>, <span class=\"dv\">8<\/span>, <span class=\"dv\">38<\/span>, <span class=\"dv\">39<\/span>, <span class=\"dv\">40<\/span>, <span class=\"dv\">41<\/span>, <span class=\"dv\">42<\/span>) <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-2-1-cb1-5\"><a href=\"#page-code-2-1-cb1-5\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">mutate<\/span>(<span class=\"fu\">across<\/span>(<span class=\"fu\">everything<\/span>(), <span class=\"sc\">~<\/span> <span class=\"fu\">str_replace_all<\/span>(.x, <span class=\"st\">&quot;<\/span><span class=\"sc\">\\\\<\/span><span class=\"st\">*<\/span><span class=\"sc\">\\\\<\/span><span class=\"st\">*<\/span><span class=\"sc\">\\\\<\/span><span class=\"st\">*&quot;<\/span>, <span class=\"st\">&quot;0&quot;<\/span>))) <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-2-1-cb1-6\"><a href=\"#page-code-2-1-cb1-6\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">mutate<\/span>(<span class=\"fu\">across<\/span>(<span class=\"fu\">c<\/span>(CNGDEM01, CNGDEM02, CNGIND01, CNGREP01, CNGREP02), as.numeric)) <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-2-1-cb1-7\"><a href=\"#page-code-2-1-cb1-7\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">filter<\/span>(<span class=\"sc\">!<\/span>CDDIST <span class=\"sc\">==<\/span> <span class=\"dv\">0<\/span>) <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-2-1-cb1-8\"><a href=\"#page-code-2-1-cb1-8\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">rename<\/span>(<span class=\"at\">district =<\/span> CDDIST)<\/span>\n<span id=\"page-code-2-1-cb1-9\"><a href=\"#page-code-2-1-cb1-9\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>error <span class=\"ot\">&lt;-<\/span> g24_sov_data <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-2-1-cb1-10\"><a href=\"#page-code-2-1-cb1-10\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">filter<\/span>(CDDIST <span class=\"sc\">==<\/span> <span class=\"dv\">0<\/span>)<\/span>\n<span id=\"page-code-2-1-cb1-11\"><a href=\"#page-code-2-1-cb1-11\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>asterisks <span class=\"ot\">&lt;-<\/span> g24_sov_data <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-2-1-cb1-12\"><a href=\"#page-code-2-1-cb1-12\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">filter<\/span>(CNGDEM01 <span class=\"sc\">==<\/span> <span class=\"st\">&quot;***&quot;<\/span>)<\/span>\n<span id=\"page-code-2-1-cb1-13\"><a href=\"#page-code-2-1-cb1-13\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>dimension <span class=\"ot\">&lt;-<\/span> <span class=\"fu\">dim<\/span>(clean_g24)<\/span>\n<span id=\"page-code-2-1-cb1-14\"><a href=\"#page-code-2-1-cb1-14\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><\/span>\n<span id=\"page-code-2-1-cb1-15\"><a href=\"#page-code-2-1-cb1-15\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><span class=\"co\"># Note to self; asterisked data refers to a small precinct (&lt;10 voters) that is masked for privacy. This has been selected as error (CDDIST == 0).<\/span><\/span><\/code><\/pre><\/div>","label":"part-2"}],"page":"Data Cleaning"}</script>
+<script type="application/json" class="page-code-data">{"blocks":[{"html":"<div class=\"sourceCode\" id=\"page-code-3-1-cb1\"><pre\nclass=\"sourceCode r\"><code class=\"sourceCode r\"><span id=\"page-code-3-1-cb1-1\"><a href=\"#page-code-3-1-cb1-1\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><span class=\"co\"># Your code here.<\/span><\/span>\n<span id=\"page-code-3-1-cb1-2\"><a href=\"#page-code-3-1-cb1-2\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><span class=\"co\"># 1. When you add up your precincts by district, do your totals agree with those in g24-results-by-district.xlsx? Where they don’t, why not?<\/span><\/span>\n<span id=\"page-code-3-1-cb1-3\"><a href=\"#page-code-3-1-cb1-3\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>clean_g24_group <span class=\"ot\">&lt;-<\/span> clean_g24 <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-3-1-cb1-4\"><a href=\"#page-code-3-1-cb1-4\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">group_by<\/span>(district) <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-3-1-cb1-5\"><a href=\"#page-code-3-1-cb1-5\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">summarize<\/span>(<span class=\"at\">sum_dem =<\/span> <span class=\"fu\">sum<\/span>(CNGDEM01, CNGDEM02), <span class=\"at\">sum_ind =<\/span> <span class=\"fu\">sum<\/span>(CNGIND01), <span class=\"at\">sum_rep =<\/span> <span class=\"fu\">sum<\/span>(CNGREP01, CNGREP02), <span class=\"at\">sum_all =<\/span> <span class=\"fu\">sum<\/span>(sum_dem, sum_ind, sum_rep))<\/span><\/code><\/pre><\/div>","label":"part-3"}],"page":"Exploratory Analysis"}</script>
+<script type="application/json" class="page-code-data">{"blocks":[{"html":"<div class=\"sourceCode\" id=\"page-code-4-1-cb1\"><pre\nclass=\"sourceCode r\"><code class=\"sourceCode r\"><span id=\"page-code-4-1-cb1-1\"><a href=\"#page-code-4-1-cb1-1\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>summaryvotes <span class=\"ot\">&lt;-<\/span> clean_g24_group <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-4-1-cb1-2\"><a href=\"#page-code-4-1-cb1-2\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">mutate<\/span>(<span class=\"at\">demV =<\/span> sum_dem <span class=\"sc\">/<\/span> sum_all, <span class=\"at\">repV =<\/span> sum_rep <span class=\"sc\">/<\/span> sum_all, <span class=\"at\">indV =<\/span> sum_ind <span class=\"sc\">/<\/span> sum_all) <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-4-1-cb1-3\"><a href=\"#page-code-4-1-cb1-3\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">summarize<\/span>(<span class=\"at\">meandemV =<\/span> <span class=\"fu\">mean<\/span>(demV), <span class=\"at\">mediandemV =<\/span> <span class=\"fu\">median<\/span>(demV), <span class=\"at\">meanrepV =<\/span> <span class=\"fu\">mean<\/span>(repV), <span class=\"at\">medianrepV =<\/span> <span class=\"fu\">median<\/span>(repV), <span class=\"at\">meanindV =<\/span> <span class=\"fu\">mean<\/span>(indV), <span class=\"at\">medianindV =<\/span> <span class=\"fu\">median<\/span>(indV)) <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-4-1-cb1-4\"><a href=\"#page-code-4-1-cb1-4\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">mutate<\/span>(<span class=\"at\">totaldemV =<\/span> meandemV <span class=\"sc\">-<\/span> mediandemV, <span class=\"at\">totalrepV =<\/span> meanrepV <span class=\"sc\">-<\/span> medianrepV, <span class=\"at\">totalindV =<\/span> meanindV <span class=\"sc\">-<\/span> medianindV)<\/span>\n<span id=\"page-code-4-1-cb1-5\"><a href=\"#page-code-4-1-cb1-5\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>summaryvotes<\/span>\n<span id=\"page-code-4-1-cb1-6\"><a href=\"#page-code-4-1-cb1-6\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>democratseats <span class=\"ot\">&lt;-<\/span> clean_g24_group <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-4-1-cb1-7\"><a href=\"#page-code-4-1-cb1-7\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">filter<\/span>(sum_dem <span class=\"sc\">&gt;<\/span> sum_rep <span class=\"sc\">&amp;<\/span> sum_dem <span class=\"sc\">&gt;<\/span> sum_ind) <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-4-1-cb1-8\"><a href=\"#page-code-4-1-cb1-8\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">nrow<\/span>()<\/span>\n<span id=\"page-code-4-1-cb1-9\"><a href=\"#page-code-4-1-cb1-9\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>republicanseats <span class=\"ot\">&lt;-<\/span> clean_g24_group <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-4-1-cb1-10\"><a href=\"#page-code-4-1-cb1-10\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">filter<\/span>(sum_rep <span class=\"sc\">&gt;<\/span> sum_dem <span class=\"sc\">&amp;<\/span> sum_rep <span class=\"sc\">&gt;<\/span> sum_ind) <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-4-1-cb1-11\"><a href=\"#page-code-4-1-cb1-11\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">nrow<\/span>()<\/span>\n<span id=\"page-code-4-1-cb1-12\"><a href=\"#page-code-4-1-cb1-12\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>independentseats <span class=\"ot\">&lt;-<\/span> clean_g24_group <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-4-1-cb1-13\"><a href=\"#page-code-4-1-cb1-13\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">filter<\/span>(sum_ind <span class=\"sc\">&gt;<\/span> sum_dem <span class=\"sc\">&amp;<\/span> sum_ind <span class=\"sc\">&gt;<\/span> sum_rep) <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-4-1-cb1-14\"><a href=\"#page-code-4-1-cb1-14\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">nrow<\/span>()<\/span>\n<span id=\"page-code-4-1-cb1-15\"><a href=\"#page-code-4-1-cb1-15\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>allseats <span class=\"ot\">&lt;-<\/span> <span class=\"fu\">data.frame<\/span>(<span class=\"at\">party =<\/span> <span class=\"fu\">c<\/span>(<span class=\"st\">&quot;Democrat&quot;<\/span>, <span class=\"st\">&quot;Republican&quot;<\/span>, <span class=\"st\">&quot;Independent&quot;<\/span>), <span class=\"at\">seatcount =<\/span> <span class=\"fu\">c<\/span>(democratseats, republicanseats, independentseats))<\/span>\n<span id=\"page-code-4-1-cb1-16\"><a href=\"#page-code-4-1-cb1-16\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>efficiencyvotes <span class=\"ot\">&lt;-<\/span> clean_g24_group <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-4-1-cb1-17\"><a href=\"#page-code-4-1-cb1-17\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">mutate<\/span>(<span class=\"at\">dWasted =<\/span> <span class=\"fu\">case_when<\/span>(sum_dem <span class=\"sc\">&lt;<\/span> ((sum_all<span class=\"sc\">/<\/span><span class=\"dv\">2<\/span>)<span class=\"sc\">+<\/span><span class=\"dv\">1<\/span>) <span class=\"sc\">~<\/span> sum_dem, sum_dem <span class=\"sc\">&gt;<\/span> ((sum_all<span class=\"sc\">/<\/span><span class=\"dv\">2<\/span>)<span class=\"sc\">+<\/span><span class=\"dv\">1<\/span>) <span class=\"sc\">~<\/span> sum_dem <span class=\"sc\">-<\/span> (sum_all<span class=\"sc\">/<\/span><span class=\"dv\">2<\/span>)<span class=\"sc\">+<\/span><span class=\"dv\">1<\/span>), <span class=\"at\">rWasted =<\/span> <span class=\"fu\">case_when<\/span>(sum_rep <span class=\"sc\">&lt;<\/span> ((sum_all<span class=\"sc\">/<\/span><span class=\"dv\">2<\/span>)<span class=\"sc\">+<\/span><span class=\"dv\">1<\/span>) <span class=\"sc\">~<\/span> sum_rep, sum_rep <span class=\"sc\">&gt;<\/span> ((sum_all<span class=\"sc\">/<\/span><span class=\"dv\">2<\/span>)<span class=\"sc\">+<\/span><span class=\"dv\">1<\/span>) <span class=\"sc\">~<\/span> sum_rep <span class=\"sc\">-<\/span> (sum_all<span class=\"sc\">/<\/span><span class=\"dv\">2<\/span>)<span class=\"sc\">+<\/span><span class=\"dv\">1<\/span>), <span class=\"at\">iWasted =<\/span> <span class=\"fu\">case_when<\/span>(sum_ind <span class=\"sc\">&lt;<\/span> ((sum_all<span class=\"sc\">/<\/span><span class=\"dv\">2<\/span>)<span class=\"sc\">+<\/span><span class=\"dv\">1<\/span>) <span class=\"sc\">~<\/span> sum_ind, sum_ind <span class=\"sc\">&gt;<\/span> ((sum_all<span class=\"sc\">/<\/span><span class=\"dv\">2<\/span>)<span class=\"sc\">+<\/span><span class=\"dv\">1<\/span>) <span class=\"sc\">~<\/span> sum_ind <span class=\"sc\">-<\/span> (sum_all<span class=\"sc\">/<\/span><span class=\"dv\">2<\/span>)<span class=\"sc\">+<\/span><span class=\"dv\">1<\/span>)) <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-4-1-cb1-18\"><a href=\"#page-code-4-1-cb1-18\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">mutate<\/span>(<span class=\"at\">netWasted =<\/span> <span class=\"fu\">abs<\/span>(dWasted <span class=\"sc\">-<\/span> rWasted <span class=\"sc\">-<\/span> iWasted)) <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-4-1-cb1-19\"><a href=\"#page-code-4-1-cb1-19\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">mutate<\/span>(<span class=\"at\">efficiencyGap =<\/span> netWasted<span class=\"sc\">/<\/span>(sum_all))<\/span>\n<span id=\"page-code-4-1-cb1-20\"><a href=\"#page-code-4-1-cb1-20\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>efficiencyvotes<\/span><\/code><\/pre><\/div>","label":"part-4"}],"page":"Partisan Advantage"}</script>
+<script type="application/json" class="page-code-data">{"blocks":[{"html":"<div class=\"sourceCode\" id=\"page-code-5-1-cb1\"><pre\nclass=\"sourceCode r\"><code class=\"sourceCode r\"><span id=\"page-code-5-1-cb1-1\"><a href=\"#page-code-5-1-cb1-1\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>proposed_map <span class=\"ot\">&lt;-<\/span> <span class=\"fu\">st_read<\/span>(<span class=\"st\">&quot;C:/Users/mormo/Desktop/Stat-133-Fall-2026/Projects/Project 4/data/shapefiles/AB604/AB604.shp&quot;<\/span>)<\/span>\n<span id=\"page-code-5-1-cb1-2\"><a href=\"#page-code-5-1-cb1-2\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>precinct_map <span class=\"ot\">&lt;-<\/span> <span class=\"fu\">st_read<\/span>(<span class=\"st\">&quot;C:/Users/mormo/Desktop/Stat-133-Fall-2026/Projects/Project 4/data/shapefiles/srprec_state_g24_v01_shp.shp&quot;<\/span>)<\/span>\n<span id=\"page-code-5-1-cb1-3\"><a href=\"#page-code-5-1-cb1-3\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>joined <span class=\"ot\">&lt;-<\/span> clean_g24 <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-5-1-cb1-4\"><a href=\"#page-code-5-1-cb1-4\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">inner_join<\/span>(precinct_map, <span class=\"at\">by =<\/span> <span class=\"st\">&quot;SRPREC_KEY&quot;<\/span>) <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-5-1-cb1-5\"><a href=\"#page-code-5-1-cb1-5\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">st_as_sf<\/span>()<\/span>\n<span id=\"page-code-5-1-cb1-6\"><a href=\"#page-code-5-1-cb1-6\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>joined <span class=\"ot\">&lt;-<\/span> joined <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-5-1-cb1-7\"><a href=\"#page-code-5-1-cb1-7\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">st_transform<\/span>(<span class=\"dv\">3310<\/span>) <span class=\"sc\">|&gt;<\/span>          <span class=\"co\"># switch to equal area projection first<\/span><\/span>\n<span id=\"page-code-5-1-cb1-8\"><a href=\"#page-code-5-1-cb1-8\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">st_set_precision<\/span>(<span class=\"dv\">1<\/span>) <span class=\"sc\">|&gt;<\/span>         <span class=\"co\"># snap points to 1 m grid<\/span><\/span>\n<span id=\"page-code-5-1-cb1-9\"><a href=\"#page-code-5-1-cb1-9\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">st_make_valid<\/span>() <span class=\"sc\">|&gt;<\/span>             <span class=\"co\"># fix self-intersections/bow-ties<\/span><\/span>\n<span id=\"page-code-5-1-cb1-10\"><a href=\"#page-code-5-1-cb1-10\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">st_collection_extract<\/span>(<span class=\"st\">&quot;POLYGON&quot;<\/span>)<\/span>\n<span id=\"page-code-5-1-cb1-11\"><a href=\"#page-code-5-1-cb1-11\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>proposed_map <span class=\"ot\">&lt;-<\/span> proposed_map <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-5-1-cb1-12\"><a href=\"#page-code-5-1-cb1-12\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">st_transform<\/span>(<span class=\"dv\">3310<\/span>) <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-5-1-cb1-13\"><a href=\"#page-code-5-1-cb1-13\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">st_make_valid<\/span>()<\/span>\n<span id=\"page-code-5-1-cb1-14\"><a href=\"#page-code-5-1-cb1-14\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>hypothetical <span class=\"ot\">&lt;-<\/span> <span class=\"fu\">st_interpolate_aw<\/span>(joined[<span class=\"fu\">c<\/span>(<span class=\"st\">&quot;CNGDEM01&quot;<\/span>, <span class=\"st\">&quot;CNGDEM02&quot;<\/span>, <span class=\"st\">&quot;CNGIND01&quot;<\/span>, <span class=\"st\">&quot;CNGREP01&quot;<\/span>, <span class=\"st\">&quot;CNGREP02&quot;<\/span>)], proposed_map, <span class=\"at\">extensive=<\/span><span class=\"cn\">TRUE<\/span>)<\/span>\n<span id=\"page-code-5-1-cb1-15\"><a href=\"#page-code-5-1-cb1-15\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>hypothetical <span class=\"ot\">&lt;-<\/span> hypothetical <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-5-1-cb1-16\"><a href=\"#page-code-5-1-cb1-16\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">mutate<\/span>(<span class=\"at\">winner =<\/span> <span class=\"fu\">case_when<\/span>(CNGDEM01 <span class=\"sc\">+<\/span> CNGDEM02 <span class=\"sc\">&gt;<\/span> CNGREP01 <span class=\"sc\">+<\/span> CNGREP02 <span class=\"sc\">~<\/span> <span class=\"st\">&quot;Democrat&quot;<\/span>, CNGDEM01 <span class=\"sc\">+<\/span> CNGDEM02 <span class=\"sc\">&lt;<\/span> CNGREP01 <span class=\"sc\">+<\/span> CNGREP02 <span class=\"sc\">~<\/span> <span class=\"st\">&quot;Republican&quot;<\/span>, <span class=\"at\">.default =<\/span> <span class=\"st\">&quot;Independent&quot;<\/span>))<\/span>\n<span id=\"page-code-5-1-cb1-17\"><a href=\"#page-code-5-1-cb1-17\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>hypothetical_plot <span class=\"ot\">&lt;-<\/span> <span class=\"fu\">ggplot<\/span>(<span class=\"at\">data =<\/span> hypothetical) <span class=\"sc\">+<\/span> <span class=\"fu\">geom_sf<\/span>(<span class=\"fu\">aes<\/span>(<span class=\"at\">fill =<\/span> winner)) <span class=\"sc\">+<\/span> <span class=\"fu\">scale_fill_manual<\/span>(<span class=\"at\">values =<\/span> <span class=\"fu\">c<\/span>(<span class=\"st\">&quot;Democrat&quot;<\/span> <span class=\"ot\">=<\/span> <span class=\"st\">&quot;blue&quot;<\/span>, <span class=\"st\">&quot;Republican&quot;<\/span> <span class=\"ot\">=<\/span> <span class=\"st\">&quot;red&quot;<\/span>, <span class=\"st\">&quot;Independent&quot;<\/span> <span class=\"ot\">=<\/span> <span class=\"st\">&quot;white&quot;<\/span>)) <span class=\"sc\">+<\/span> <span class=\"fu\">labs<\/span>(<span class=\"at\">title =<\/span> <span class=\"st\">&quot;AB604 proposed map&quot;<\/span>)<\/span><\/code><\/pre><\/div>","label":"part-5"}],"page":"Re-running the 2024 Election"}</script>
+
+<script type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (_event) {
+  if (window.bslib.Card) {
+    window.bslib.Card.initializeAllCards();
+  }
+}); 
+</script>
+  
+
+
+
+</body></html>
